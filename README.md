@@ -20,14 +20,12 @@ Shows **Mirror** (`scrcpy`) and **Hotspot** (USB reverse tethering via `gnirehte
 ## Prerequisites
 - macOS with [Homebrew](https://brew.sh)
 - Android phone with **USB debugging** enabled in Developer options
-- Install packages:
-  ```bash
-  brew install android-platform-tools scrcpy gnirehtet
-  brew install --cask swiftbar
-  ```
 
 ## Install
+Run this in Terminal:
 ```bash
+brew install android-platform-tools scrcpy gnirehtet
+brew install --cask swiftbar
 git clone https://github.com/pabinavv/Hotspot-Mirroring-Mac-to-Android-.git
 cd Hotspot-Mirroring-Mac-to-Android-
 ./install.sh
@@ -36,7 +34,7 @@ cd Hotspot-Mirroring-Mac-to-Android-
 ### Options
 - Mirror only: `./install.sh --mirror-only`
 - Hotspot only: `./install.sh --hotspot-only`
-- Works out of the box with Motorola, Samsung, Google Pixel, OnePlus, Xiaomi/Redmi/POCO, OPPO, realme, vivo, iQOO, Honor/Huawei, Sony, ASUS, Nothing/CMF, Lenovo, and MediaTek/Qualcomm/Unisoc phones (including most Tecno, Infinix, itel, and Lava models). For another brand, pass `--vendor-id DECIMAL_ID` (from `ioreg -p IOUSB -l -w 0 | grep -i idVendor`).
+- Supports major Android brands automatically (Motorola, Samsung, Google Pixel, OnePlus, Xiaomi/Redmi/POCO, OPPO, realme, vivo, iQOO, Honor/Huawei, Sony, ASUS, Nothing/CMF, Lenovo, and MediaTek/Qualcomm/Unisoc phones including most Tecno, Infinix, itel, and Lava models). For another brand, pass `--vendor-id DECIMAL_ID` (from `ioreg -p IOUSB -l -w 0 | grep -i idVendor`).
 
 ## Uninstall
 ```bash

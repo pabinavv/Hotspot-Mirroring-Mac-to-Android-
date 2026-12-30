@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://apple.com">
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key>
-  <string>Mirror</string>
-  <key>CFBundleDisplayName</key>
-  <string>Mirror</string>
-  <key>CFBundleIdentifier</key>
-  <string>local.moto.mirror-toggle</string>
-  <key>CFBundleExecutable</key>
-  <string>scrcpy</string>
-  <key>CFBundleIconFile</key>
-  <string>AppIcon</string>
-  <key>CFBundlePackageType</key>
-  <string>APPL</string>
-  <key>NSHighResolutionCapable</key>
-  <true/>
+	<key>CFBundleDisplayName</key>
+	<string>Mirror</string>
+	<key>CFBundleExecutable</key>
+	<string>scrcpy</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>local.moto.mirror-toggle</string>
+	<key>CFBundleName</key>
+	<string>Mirror</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
 </dict>
 </plist>

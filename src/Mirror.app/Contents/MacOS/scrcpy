@@ -2,6 +2,7 @@
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 LOCK="/tmp/swiftbar-mirror.pid"
 SCRCPY_BIN="$HOME/Applications/Mirror.app/Contents/MacOS/scrcpy-bin"
+export SCRCPY_ICON_PATH="$HOME/Applications/Mirror.app/Contents/Resources/AppIcon.png"
 
 phone_connected() {
   ioreg -p IOUSB -l -w 0 2>/dev/null | grep -qE '"idVendor" = 8888'

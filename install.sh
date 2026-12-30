@@ -78,6 +78,7 @@ JXA
     d=$((s * 2))
     sips -z "$d" "$d" "$ICON_TMP/base.png" --out "$ICONSET/icon_${s}x${s}@2x.png" >/dev/null
   done
+  cp "$ICON_TMP/base.png" "$HOME/Applications/Mirror.app/Contents/Resources/AppIcon.png"
   iconutil -c icns "$ICONSET" -o "$HOME/Applications/Mirror.app/Contents/Resources/AppIcon.icns"
   rm -rf "$ICON_TMP"
 

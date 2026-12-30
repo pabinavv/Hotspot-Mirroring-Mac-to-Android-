@@ -1,0 +1,30 @@
+# Android USB Menu Bar Controls for macOS
+
+Shows **Mirror** (`scrcpy`) and **Hotspot** (USB reverse tethering via `gnirehtet`) icons in the macOS menu bar automatically when your Android phone connects over USB data, and hides them (along with SwiftBar) when unplugged.
+
+## Prerequisites
+- macOS with [Homebrew](https://brew.sh)
+- Android phone with **USB debugging** enabled in Developer options
+- Install packages:
+  ```bash
+  brew install android-platform-tools scrcpy gnirehtet
+  brew install --cask swiftbar
+  ```
+- Open SwiftBar once and set its plugin folder to `~/SwiftBarPlugins`.
+
+## Install
+```bash
+git clone https://github.com/pabinavv/Hotspot-Mirroring-Mac-to-Android-.git
+cd Hotspot-Mirroring-Mac-to-Android-
+./install.sh
+```
+
+### Options
+- Mirror only: `./install.sh --mirror-only`
+- Hotspot only: `./install.sh --hotspot-only`
+- Other Android vendor ID (defaults to Motorola `8888`): `./install.sh --vendor-id YOUR_DECIMAL_ID`
+
+## Uninstall
+```bash
+./uninstall.sh
+```

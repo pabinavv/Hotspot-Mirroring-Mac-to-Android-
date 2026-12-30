@@ -1,0 +1,124 @@
+#!/bin/zsh
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+LOCK="/tmp/swiftbar-mirror.pid"
+SCRCPY_BIN="$HOME/Applications/Mirror.app/Contents/MacOS/scrcpy-bin"
+
+phone_connected() {
+  ioreg -p IOUSB -l -w 0 2>/dev/null | grep -qE '"idVendor" = 8888'
+}
+
+show_alert() {
+  local heading="$1"
+  local body="$2"
+  local sym_name="$3"
+  local primary="${4:-OK}"
+  local secondary="${5:-Cancel}"
+  /usr/bin/osascript -l JavaScript - "$heading" "$body" "$sym_name" "$primary" "$secondary" << 'JXA' 2>/dev/null
+function run(argv) {
+  ObjC.import("AppKit");
+  const app = $.NSApplication.sharedApplication;
+  app.setActivationPolicy($.NSApplicationActivationPolicyAccessory);
+  app.activateIgnoringOtherApps(true);
+
+  const alert = $.NSAlert.alloc.init;
+  alert.messageText = argv[0];
+  alert.informativeText = argv[1];
+  const sym = $.NSImage.imageWithSystemSymbolNameAccessibilityDescription(argv[2], argv[0]);
+  if (sym) {
+    const cfg = $.NSImageSymbolConfiguration.configurationWithPointSizeWeight(36, $.NSFontWeightMedium);
+    alert.icon = sym.imageWithSymbolConfiguration(cfg);
+  }
+  const firstBtn = alert.addButtonWithTitle(argv[3]);
+  const secondBtn = alert.addButtonWithTitle(argv[4]);
+  if (argv[3] === "OK" && argv[4] === "Retry") {
+    firstBtn.keyEquivalent = "\r";
+  } else {
+    secondBtn.keyEquivalent = "\x1b";
+  }
+
+  const win = alert.window;
+  win.level = $.NSFloatingWindowLevel;
+  win.center;
+  win.makeKeyAndOrderFront(null);
+  $.NSRunningApplication.currentApplication.activateWithOptions(
+    $.NSApplicationActivateAllWindows | $.NSApplicationActivateIgnoringOtherApps
+  );
+
+  const resp = alert.runModal;
+  return resp === $.NSAlertFirstButtonReturn ? argv[3] : argv[4];
+}
+JXA
+}
+
+cleanup() {
+  rm -f "$LOCK"
+}
+
+if pgrep -f "$SCRCPY_BIN" >/dev/null 2>&1; then
+  pkill -f "$SCRCPY_BIN" >/dev/null 2>&1
+  cleanup
+  exit 0
+fi
+
+rm -f "$LOCK"
+
+while true; do
+  if ! phone_connected; then
+    btn=$(show_alert "Connect your phone" "Plug in your phone over USB, then press Retry." "cable.connector" "OK" "Retry") || exit 0
+    [ "$btn" = "Retry" ] || exit 0
+    continue
+  fi
+  adb start-server >/dev/null 2>&1
+  if [ "$(adb get-state 2>/dev/null)" = "device" ]; then
+    break
+  fi
+  adb reconnect >/dev/null 2>&1
+  sleep 1
+  if [ "$(adb get-state 2>/dev/null)" = "device" ]; then
+    break
+  fi
+  btn=$(show_alert "Connect your phone" "Plug in your phone over USB, then press Retry." "cable.connector" "OK" "Retry") || exit 0
+  [ "$btn" = "Retry" ] || exit 0
+done
+
+is_locked() {
+  adb shell dumpsys window 2>/dev/null | grep -qE 'mDreamingLockscreen=true|isStatusBarKeyguard=true'
+}
+
+if is_locked; then
+  adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
+  adb shell wm dismiss-keyguard >/dev/null 2>&1
+  sleep 0.4
+fi
+
+while is_locked; do
+  btn=$(show_alert "Unlock your phone" "Switch on and unlock your phone, then press OK." "lock.fill" "OK" "Cancel") || exit 0
+  [ "$btn" = "OK" ] || exit 0
+done
+
+pgrep -x gnirehtet >/dev/null 2>&1 || adb shell am force-stop com.genymobile.gnirehtet >/dev/null 2>&1
+echo "$$" > "$LOCK"
+trap cleanup EXIT INT TERM
+
+(
+  for _ in {1..50}; do
+    if pgrep -f "$SCRCPY_BIN" >/dev/null 2>&1; then
+      if /usr/bin/osascript -e 'tell application "System Events"
+        set procs to (every process whose unix id is (do shell script "pgrep -f scrcpy-bin | head -n 1") as integer)
+        if (count of procs) > 0 then
+          set p to item 1 of procs
+          if (count of windows of p) > 0 then
+            set frontmost of p to true
+            return "ok"
+          end if
+        end if
+        return ""
+      end tell' 2>/dev/null | grep -q "ok"; then
+        break
+      fi
+    fi
+    sleep 0.15
+  done
+) &
+
+"$SCRCPY_BIN" -S --stay-awake >/tmp/scrcpy-last.log 2>&1

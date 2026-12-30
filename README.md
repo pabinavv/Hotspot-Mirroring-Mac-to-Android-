@@ -2,6 +2,16 @@
 
 Shows **Mirror** (`scrcpy`) and **Hotspot** (USB reverse tethering via `gnirehtet`) icons in the macOS menu bar automatically when your Android phone connects over USB data, and hides them (along with SwiftBar) when unplugged.
 
+## Install
+Run this in Terminal:
+```bash
+brew install android-platform-tools scrcpy gnirehtet
+brew install --cask swiftbar
+git clone https://github.com/pabinavv/Hotspot-Mirroring-Mac-to-Android-.git
+cd Hotspot-Mirroring-Mac-to-Android-
+./install.sh
+```
+
 <table>
   <tr>
     <td align="center" valign="middle">
@@ -15,21 +25,9 @@ Shows **Mirror** (`scrcpy`) and **Hotspot** (USB reverse tethering via `gnirehte
   </tr>
 </table>
 
-
-
 ## Prerequisites
 - macOS with [Homebrew](https://brew.sh)
 - Android phone with **USB debugging** enabled (tap **Build number** 7 times in **About phone** to unlock Developer options)
-
-## Install
-Run this in Terminal:
-```bash
-brew install android-platform-tools scrcpy gnirehtet
-brew install --cask swiftbar
-git clone https://github.com/pabinavv/Hotspot-Mirroring-Mac-to-Android-.git
-cd Hotspot-Mirroring-Mac-to-Android-
-./install.sh
-```
 
 ### Options
 - Mirror only: `./install.sh --mirror-only`

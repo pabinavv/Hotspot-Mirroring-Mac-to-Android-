@@ -10,7 +10,7 @@ Shows **Mirror** (`scrcpy`) and **Hotspot** (USB reverse tethering via `gnirehte
       <img src="https://github.com/user-attachments/assets/4b145dd5-4ed5-433b-af37-841f6bdaa144" alt="Unlock prompt" width="260" />
     </td>
     <td align="center" valign="middle">
-      <img src="https://github.com/user-attachments/assets/66fdbae7-2c55-47cf-960d-2d642dbd855" alt="Mirrored Android screen" height="380" />
+      <img src="https://github.com/user-attachments/assets/66fdbae7-2c55-47cf-960d-2d2642dbd855" alt="Mirrored Android screen" height="380" />
     </td>
   </tr>
 </table>

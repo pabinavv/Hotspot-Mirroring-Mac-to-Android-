@@ -6,11 +6,6 @@ Shows **Mirror** (`scrcpy`) and **Hotspot** (USB reverse tethering via `gnirehte
 - macOS with [Homebrew](https://brew.sh)
 - Android phone with **USB debugging** enabled (tap **Build number** 7 times in **About phone** to unlock Developer options)
 
-### Options
-- Mirror only: `./install.sh --mirror-only`
-- Hotspot only: `./install.sh --hotspot-only`
-- Supports most Android phones automatically (if yours doesn't show up, pass `--vendor-id DECIMAL_ID` from `ioreg -p IOUSB -l -w 0 | grep -i idVendor`).
-
 ## Install
 Run this in Terminal:
 ```bash

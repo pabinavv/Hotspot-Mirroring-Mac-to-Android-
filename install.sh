@@ -42,9 +42,9 @@ if [ "$INSTALL_MIRROR" -eq 1 ]; then
 function run(argv) {
   ObjC.import("AppKit");
   const outDir = argv[0];
-  const sizes =;
+  const sizes = [16, 32, 128, 256, 512];
   for (const s of sizes) {
-    for (const scale of) {
+    for (const scale of [1, 2]) {
       const px = s * scale;
       const img = $.NSImage.alloc.initWithSize($.NSMakeSize(px, px));
       img.lockFocus;

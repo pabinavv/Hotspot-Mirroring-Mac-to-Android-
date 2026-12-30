@@ -34,7 +34,7 @@ cd Hotspot-Mirroring-Mac-to-Android-
 ### Options
 - Mirror only: `./install.sh --mirror-only`
 - Hotspot only: `./install.sh --hotspot-only`
-- Supports major Android brands automatically (Motorola, Samsung, Google Pixel, OnePlus, Xiaomi/Redmi/POCO, OPPO, realme, vivo, iQOO, Honor/Huawei, Sony, ASUS, Nothing/CMF, Lenovo, and MediaTek/Qualcomm/Unisoc phones including most Tecno, Infinix, itel, and Lava models). For another brand, pass `--vendor-id DECIMAL_ID` (from `ioreg -p IOUSB -l -w 0 | grep -i idVendor`).
+- Supports most Android phones automatically (if yours doesn't show up, pass `--vendor-id DECIMAL_ID` from `ioreg -p IOUSB -l -w 0 | grep -i idVendor`).
 
 ## Uninstall
 ```bash

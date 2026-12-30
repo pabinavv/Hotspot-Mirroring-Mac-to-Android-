@@ -2,12 +2,10 @@
 
 Shows **Mirror** (`scrcpy`) and **Hotspot** (USB reverse tethering via `gnirehtet`) icons in the macOS menu bar automatically when your Android phone connects over USB data, and hides them (along with SwiftBar) when unplugged.
 
-<img width="128" height="36" alt="Screenshot 2026-12-30 at 12 46 52 pm" src="https://github.com/user-attachments/assets/7ca7e3f0-2653-471e-a9ec-5add150834d2" />
-<img width="277" height="236" alt="Screenshot 2026-12-30 at 12 46 26 pm" src="https://github.com/user-attachments/assets/87f49b90-3f4d-49cd-ae44-7976b200bfb8" />
-<img width="143" height="35" alt="Screenshot 2026-12-30 at 12 50 58 pm" src="https://github.com/user-attachments/assets/6ddac7d0-b411-432d-a42f-7fb080129d06" />
-<img width="130" height="35" alt="Screenshot 2026-12-30 at 12 51 06 pm" src="https://github.com/user-attachments/assets/f22a0439-390b-4d0b-bb3d-328f26190a5a" />
-<img width="130" height="35" alt="Screenshot 2026-12-30 at 12 51 18 pm" src="https://github.com/user-attachments/assets/c296e112-400b-473c-b419-e6b79d0b89a1" />
-<img width="303" height="663" alt="Screenshot 2026-12-30 at 12 52 44 pm" src="https://github.com/user-attachments/assets/4690f46b-959b-4ef2-b880-17689eb33da5" />
+<img width="125" height="31" alt="Screenshot 2026-12-30 at 12 54 49 pm" src="https://github.com/user-attachments/assets/31f799db-200b-4f0f-aebb-6c35d1abbde4" />
+<img width="275" height="233" alt="Screenshot 2026-12-30 at 12 54 13 pm" src="https://github.com/user-attachments/assets/4b145dd5-4ed5-433b-af37-841f6bdaa144" />
+<img width="303" height="663" alt="Screenshot 2026-12-30 at 12 52 44 pm" src="https://github.com/user-attachments/assets/66fdbae7-2c55-47cf-960d-2d2642dbd855" />
+
 
 
 ## Prerequisites

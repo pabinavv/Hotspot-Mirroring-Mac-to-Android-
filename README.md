@@ -26,6 +26,8 @@ cd Hotspot-Mirroring-Mac-to-Android-
 ./uninstall.sh
 ```
 
+## Preview
+
 <table>
   <tr>
     <td align="center" valign="middle">

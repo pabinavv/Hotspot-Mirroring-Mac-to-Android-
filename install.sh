@@ -36,47 +36,50 @@ if [ "$INSTALL_MIRROR" -eq 1 ]; then
   sed -i '' -E "s/\"idVendor\" = 8888/\"idVendor\" = ($VENDOR_PATTERN)/g" "$HOME/Applications/Mirror.app/Contents/MacOS/scrcpy"
   cp "$(readlink -f "$(which scrcpy)")" "$HOME/Applications/Mirror.app/Contents/MacOS/scrcpy-bin"
   chmod +x "$HOME/Applications/Mirror.app/Contents/MacOS/scrcpy" "$HOME/Applications/Mirror.app/Contents/MacOS/scrcpy-bin"
-  ICONSET="$(mktemp -d)/AppIcon.iconset"
+  ICON_TMP="$(mktemp -d)"
+  ICONSET="$ICON_TMP/AppIcon.iconset"
   mkdir -p "$ICONSET"
-  /usr/bin/osascript -l JavaScript - "$ICONSET" << 'JXA' 2>/dev/null || true
+  /usr/bin/osascript -l JavaScript - "$ICON_TMP/base.png" << 'JXA'
 function run(argv) {
   ObjC.import("AppKit");
-  const outDir = argv[0];
-  const sizes = [16, 32, 128, 256, 512];
-  for (const s of sizes) {
-    for (const scale of [1, 2]) {
-      const px = s * scale;
-      const img = $.NSImage.alloc.initWithSize($.NSMakeSize(px, px));
-      img.lockFocus;
-      const rect = $.NSMakeRect(px * 0.08, px * 0.08, px * 0.84, px * 0.84);
-      const bg = $.NSBezierPath.bezierPathWithRoundedRectXRadiusYRadius(rect, px * 0.2, px * 0.2);
-      $.NSColor.colorWithCalibratedRedGreenBlueAlpha(0.10, 0.45, 0.95, 1.0).setFill;
-      bg.fill;
-      const sym = $.NSImage.imageWithSystemSymbolNameAccessibilityDescription("iphone.gen3", "Mirror");
-      if (sym) {
-        const cfg = $.NSImageSymbolConfiguration.configurationWithPointSizeWeight(px * 0.46, $.NSFontWeightMedium)
-          .configurationByApplyingConfiguration($.NSImageSymbolConfiguration.configurationWithPaletteColors([$.NSColor.whiteColor]));
-        const styled = sym.imageWithSymbolConfiguration(cfg);
-        const sz = styled.size;
-        styled.drawInRectFromRectOperationFraction(
-          $.NSMakeRect((px - sz.width) / 2, (px - sz.height) / 2, sz.width, sz.height),
-          $.NSZeroRect,
-          $.NSCompositingOperationSourceOver,
-          1.0
-        );
-      }
-      img.unlockFocus;
-      const tiff = img.TIFFRepresentation;
-      const rep = $.NSBitmapImageRep.imageRepWithData(tiff);
-      const png = rep.representationUsingTypeProperties($.NSBitmapImageFileTypePNG, $({}));
-      const suffix = scale === 2 ? "@2x" : "";
-      png.writeToFileAtomically(`${outDir}/icon_${s}x${s}${suffix}.png`, true);
-    }
+  const px = 1024;
+  const rep = $.NSBitmapImageRep.alloc.initWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel(
+    null, px, px, 8, 4, true, false, $.NSCalibratedRGBColorSpace, 0, 0
+  );
+  $.NSGraphicsContext.saveGraphicsState;
+  $.NSGraphicsContext.setCurrentContext($.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep));
+
+  const rect = $.NSMakeRect(82, 82, 860, 860);
+  const bg = $.NSBezierPath.bezierPathWithRoundedRectXRadiusYRadius(rect, 200, 200);
+  $.NSColor.colorWithCalibratedRedGreenBlueAlpha(0.10, 0.45, 0.95, 1.0).setFill;
+  bg.fill;
+
+  const sym = $.NSImage.imageWithSystemSymbolNameAccessibilityDescription("iphone", "Mirror");
+  if (sym) {
+    const sizeCfg = $.NSImageSymbolConfiguration.configurationWithPointSizeWeight(480, $.NSFontWeightMedium);
+    const colorCfg = $.NSImageSymbolConfiguration.configurationWithPaletteColors([$.NSColor.whiteColor]);
+    const styled = sym.imageWithSymbolConfiguration(sizeCfg.configurationByApplyingConfiguration(colorCfg));
+    const sz = styled.size;
+    styled.drawInRectFromRectOperationFraction(
+      $.NSMakeRect((px - sz.width) / 2, (px - sz.height) / 2, sz.width, sz.height),
+      $.NSZeroRect,
+      $.NSCompositingOperationSourceOver,
+      1.0
+    );
   }
+
+  $.NSGraphicsContext.restoreGraphicsState;
+  const png = rep.representationUsingTypeProperties($.NSBitmapImageFileTypePNG, $({}));
+  png.writeToFileAtomically(argv[0], true);
 }
 JXA
-  iconutil -c icns "$ICONSET" -o "$HOME/Applications/Mirror.app/Contents/Resources/AppIcon.icns" 2>/dev/null || true
-  rm -rf "$(dirname "$ICONSET")"
+  for s in 16 32 128 256 512; do
+    sips -z "$s" "$s" "$ICON_TMP/base.png" --out "$ICONSET/icon_${s}x${s}.png" >/dev/null
+    d=$((s * 2))
+    sips -z "$d" "$d" "$ICON_TMP/base.png" --out "$ICONSET/icon_${s}x${s}@2x.png" >/dev/null
+  done
+  iconutil -c icns "$ICONSET" -o "$HOME/Applications/Mirror.app/Contents/Resources/AppIcon.icns"
+  rm -rf "$ICON_TMP"
 
   codesign --force --deep --sign - "$HOME/Applications/Mirror.app" 2>/dev/null || true
 

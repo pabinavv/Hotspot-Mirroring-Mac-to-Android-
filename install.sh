@@ -1,13 +1,14 @@
 #!/bin/zsh
 set -e
 DIR="$(cd "$(dirname "$0")" && pwd)"
-VENDOR_ID="${ANDROID_USB_VENDOR_ID:-8888}"
+DEFAULT_VENDORS='8888|1256|6353|10864|10007|4046|2821|7531|8921|11669|4817|6127|3725|1478|6018'
+VENDOR_PATTERN="${ANDROID_USB_VENDOR_ID:-$DEFAULT_VENDORS}"
 INSTALL_MIRROR=1
 INSTALL_HOTSPOT=1
 
 while [ $# -gt 0 ]; do
   case "$1" in
-    --vendor-id) VENDOR_ID="$2"; shift 2 ;;
+    --vendor-id) VENDOR_PATTERN="$2"; shift 2 ;;
     --mirror-only) INSTALL_HOTSPOT=0; shift ;;
     --hotspot-only) INSTALL_MIRROR=0; shift ;;
     *) echo "Unknown option: $1"; exit 1 ;;
@@ -22,15 +23,17 @@ for cmd in adb scrcpy gnirehtet; do
 done
 
 mkdir -p ~/bin ~/SwiftBarPlugins ~/Library/LaunchAgents
+defaults write com.ameba.SwiftBar PluginDirectory "$HOME/SwiftBarPlugins"
+
 cp "$DIR/bin/moto-swiftbar-watch.sh" ~/bin/
-sed -i '' "s/8888/$VENDOR_ID/g" ~/bin/moto-swiftbar-watch.sh
+sed -i '' -E "s/\"idVendor\" = 8888/\"idVendor\" = ($VENDOR_PATTERN)/g" ~/bin/moto-swiftbar-watch.sh
 chmod +x ~/bin/moto-swiftbar-watch.sh
 
 if [ "$INSTALL_MIRROR" -eq 1 ]; then
   mkdir -p "$HOME/Applications/Mirror.app/Contents/MacOS" "$HOME/Applications/Mirror.app/Contents/Resources"
   cp "$DIR/Mirror.app/Contents/Info.plist" "$HOME/Applications/Mirror.app/Contents/"
   cp "$DIR/Mirror.app/Contents/MacOS/scrcpy" "$HOME/Applications/Mirror.app/Contents/MacOS/"
-  sed -i '' "s/8888/$VENDOR_ID/g" "$HOME/Applications/Mirror.app/Contents/MacOS/scrcpy"
+  sed -i '' -E "s/\"idVendor\" = 8888/\"idVendor\" = ($VENDOR_PATTERN)/g" "$HOME/Applications/Mirror.app/Contents/MacOS/scrcpy"
   cp "$(readlink -f "$(which scrcpy)")" "$HOME/Applications/Mirror.app/Contents/MacOS/scrcpy-bin"
   chmod +x "$HOME/Applications/Mirror.app/Contents/MacOS/scrcpy" "$HOME/Applications/Mirror.app/Contents/MacOS/scrcpy-bin"
   codesign --force --deep --sign - "$HOME/Applications/Mirror.app" 2>/dev/null || true
@@ -39,7 +42,7 @@ if [ "$INSTALL_MIRROR" -eq 1 ]; then
     [ -f "$f" ] || continue
     out="$HOME/SwiftBarPlugins/$(basename "$f")"
     cp "$f" "$out"
-    sed -i '' "s/8888/$VENDOR_ID/g" "$out"
+    sed -i '' -E "s/\"idVendor\" = 8888/\"idVendor\" = ($VENDOR_PATTERN)/g" "$out"
     chmod +x "$out"
   done
 fi
@@ -49,7 +52,7 @@ if [ "$INSTALL_HOTSPOT" -eq 1 ]; then
     [ -f "$f" ] || continue
     out="$HOME/SwiftBarPlugins/$(basename "$f")"
     cp "$f" "$out"
-    sed -i '' "s/8888/$VENDOR_ID/g" "$out"
+    sed -i '' -E "s/\"idVendor\" = 8888/\"idVendor\" = ($VENDOR_PATTERN)/g" "$out"
     chmod +x "$out"
   done
 fi

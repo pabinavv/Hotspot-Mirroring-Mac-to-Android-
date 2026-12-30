@@ -25,7 +25,6 @@ Shows **Mirror** (`scrcpy`) and **Hotspot** (USB reverse tethering via `gnirehte
   brew install android-platform-tools scrcpy gnirehtet
   brew install --cask swiftbar
   ```
-- Open SwiftBar once and set its plugin folder to `~/SwiftBarPlugins`.
 
 ## Install
 ```bash
@@ -37,7 +36,7 @@ cd Hotspot-Mirroring-Mac-to-Android-
 ### Options
 - Mirror only: `./install.sh --mirror-only`
 - Hotspot only: `./install.sh --hotspot-only`
-- Other Android vendor ID (defaults to Motorola `8888`): `./install.sh --vendor-id YOUR_DECIMAL_ID`
+- Works out of the box with Motorola, Samsung, Google Pixel, OnePlus, Xiaomi/Redmi/POCO, OPPO, realme, vivo, iQOO, Honor/Huawei, Sony, ASUS, Nothing/CMF, Lenovo, and MediaTek/Qualcomm/Unisoc phones (including most Tecno, Infinix, itel, and Lava models). For another brand, pass `--vendor-id DECIMAL_ID` (from `ioreg -p IOUSB -l -w 0 | grep -i idVendor`).
 
 ## Uninstall
 ```bash

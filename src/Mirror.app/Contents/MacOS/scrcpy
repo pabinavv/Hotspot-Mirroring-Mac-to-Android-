@@ -122,4 +122,4 @@ trap cleanup EXIT INT TERM
   done
 ) &
 
-"$SCRCPY_BIN" -S --stay-awake >/tmp/scrcpy-last.log 2>&1
+"$SCRCPY_BIN" --stay-awake >/tmp/scrcpy-last.log 2>&1

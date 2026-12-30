@@ -25,20 +25,20 @@ done
 mkdir -p ~/bin ~/SwiftBarPlugins ~/Library/LaunchAgents
 defaults write com.ameba.SwiftBar PluginDirectory "$HOME/SwiftBarPlugins"
 
-cp "$DIR/bin/moto-swiftbar-watch.sh" ~/bin/
+cp "$DIR/src/bin/moto-swiftbar-watch.sh" ~/bin/
 sed -i '' -E "s/\"idVendor\" = 8888/\"idVendor\" = ($VENDOR_PATTERN)/g" ~/bin/moto-swiftbar-watch.sh
 chmod +x ~/bin/moto-swiftbar-watch.sh
 
 if [ "$INSTALL_MIRROR" -eq 1 ]; then
   mkdir -p "$HOME/Applications/Mirror.app/Contents/MacOS" "$HOME/Applications/Mirror.app/Contents/Resources"
-  cp "$DIR/Mirror.app/Contents/Info.plist" "$HOME/Applications/Mirror.app/Contents/"
-  cp "$DIR/Mirror.app/Contents/MacOS/scrcpy" "$HOME/Applications/Mirror.app/Contents/MacOS/"
+  cp "$DIR/src/Mirror.app/Contents/Info.plist" "$HOME/Applications/Mirror.app/Contents/"
+  cp "$DIR/src/Mirror.app/Contents/MacOS/scrcpy" "$HOME/Applications/Mirror.app/Contents/MacOS/"
   sed -i '' -E "s/\"idVendor\" = 8888/\"idVendor\" = ($VENDOR_PATTERN)/g" "$HOME/Applications/Mirror.app/Contents/MacOS/scrcpy"
   cp "$(readlink -f "$(which scrcpy)")" "$HOME/Applications/Mirror.app/Contents/MacOS/scrcpy-bin"
   chmod +x "$HOME/Applications/Mirror.app/Contents/MacOS/scrcpy" "$HOME/Applications/Mirror.app/Contents/MacOS/scrcpy-bin"
   codesign --force --deep --sign - "$HOME/Applications/Mirror.app" 2>/dev/null || true
 
-  for f in "$DIR/SwiftBarPlugins/"*mirror*.sh; do
+  for f in "$DIR/src/SwiftBarPlugins/"*mirror*.sh; do
     [ -f "$f" ] || continue
     out="$HOME/SwiftBarPlugins/$(basename "$f")"
     cp "$f" "$out"
@@ -48,7 +48,7 @@ if [ "$INSTALL_MIRROR" -eq 1 ]; then
 fi
 
 if [ "$INSTALL_HOTSPOT" -eq 1 ]; then
-  for f in "$DIR/SwiftBarPlugins/"*hotspot*.sh; do
+  for f in "$DIR/src/SwiftBarPlugins/"*hotspot*.sh; do
     [ -f "$f" ] || continue
     out="$HOME/SwiftBarPlugins/$(basename "$f")"
     cp "$f" "$out"
@@ -57,7 +57,7 @@ if [ "$INSTALL_HOTSPOT" -eq 1 ]; then
   done
 fi
 
-sed "s|__HOME__|$HOME|g" "$DIR/LaunchAgents/com.moto.swiftbar-usb.plist" > ~/Library/LaunchAgents/com.moto.swiftbar-usb.plist
+sed "s|__HOME__|$HOME|g" "$DIR/src/LaunchAgents/com.moto.swiftbar-usb.plist" > ~/Library/LaunchAgents/com.moto.swiftbar-usb.plist
 launchctl bootout "gui/$(id -u)" ~/Library/LaunchAgents/com.moto.swiftbar-usb.plist 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.moto.swiftbar-usb.plist
 echo "Installed. Plug in an unlocked Android phone (USB debugging on) to show the menu bar icons."

@@ -19,7 +19,7 @@ Shows **Mirror** (`scrcpy`) and **Hotspot** (USB reverse tethering via `gnirehte
 
 ## Prerequisites
 - macOS with [Homebrew](https://brew.sh)
-- Android phone with **USB debugging** enabled in Developer options (to unlock it, open **Settings > About phone** and tap **Build number** 7 times; on Samsung, look under **Software information**) (to unlock it, open **Settings > About phone** and tap **Build number** 7 times; on Samsung, look under **Software information**)
+- Android phone with **USB debugging** enabled (tap **Build number** 7 times in **About phone** to unlock Developer options)
 
 ## Install
 Run this in Terminal:
